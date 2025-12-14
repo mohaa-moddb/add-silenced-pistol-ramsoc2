@@ -1,0 +1,47 @@
+// script por RaMsOc2
+
+main:
+
+while(1)
+{
+    for(local.i = 1; local.i <= $player.size; local.i++)
+    {
+        if($player[local.i].done == NIL)
+        {
+            if($player[local.i].dmteam == axis)
+            {
+                $player[local.i] give models/weapons/silencedpistol.tik
+                $player[local.i].done = 1 // <-- Marca que já recebeu
+                $player[local.i] thread death
+            }
+            else if($player[local.i].dmteam == allies)
+            {
+                $player[local.i] give models/weapons/silencedpistol.tik
+                $player[local.i].done = 1 // <-- Marca que já recebeu
+                $player[local.i] thread death
+            }
+        }
+    }
+    wait 1
+}
+end
+
+death:
+
+local.spec = 1
+while(local.spec)
+{
+    if(self == NULL)
+        local.spec = 0
+    else
+    {
+        if(!(isalive self) || self.dmteam == spectator)
+        {
+            self.done = NIL // <-- Libera novamente só quando o player morre ou vira spec
+            local.spec = 0
+        }
+    }
+    wait 1
+}
+
+end
